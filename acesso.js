@@ -19,7 +19,7 @@ function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){retur
 function primeiroNome(n){n=String(n||'').trim().split(/\s+/)[0]||'';return n?n.charAt(0).toUpperCase()+n.slice(1):''}
 function emailOk(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)}
 function hx(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
-function aoCarregar(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}
+function aoCarregar(fn){if(document.body){fn();return}var feito=false;var mo=new MutationObserver(function(){if(!feito&&document.body){feito=true;mo.disconnect();fn()}});mo.observe(document.documentElement,{childList:true});document.addEventListener('DOMContentLoaded',function(){if(!feito){feito=true;mo.disconnect();fn()}})}
 
 /* ---------- sessão ---------- */
 function lerSessao(){

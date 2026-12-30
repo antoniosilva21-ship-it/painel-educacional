@@ -462,7 +462,7 @@ function telaLocal(modo){
   f.onsubmit=function(ev){ev.preventDefault();var n=$('#asp-n',f),c=$('#asp-c',f);
    if(n.value.length<6)return invalido(f,n,'A senha precisa ter pelo menos 6 caracteres.');
    if(n.value!==c.value)return invalido(f,c,'As duas senhas não são iguais.');
-   if(n.value==='educ2027')return invalido(f,n,'Escolha uma senha diferente da senha inicial.');
+
    var sal=Array.from(crypto.getRandomValues(new Uint8Array(12))).map(function(x){return x.toString(16).padStart(2,'0')}).join('');
    hx(sal+n.value).then(function(h){try{localStorage.setItem(K,JSON.stringify({s:sal,h:h}))}catch(e){}liberarLocal()})};
   $('#asp-n',f).focus();return}

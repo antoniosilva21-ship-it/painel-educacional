@@ -1,0 +1,50 @@
+name: Potencial 2027 - atualizar
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "diagnostico | extrair | atualizar"
+        required: true
+        default: diagnostico
+      pdf_url:
+        description: "URL do PDF da Portaria MEC/MF 14/2026 (opcional se o PDF ja estiver em dados/)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install pdfplumber
+
+      - name: Baixar a Portaria (se veio URL)
+        if: ${{ inputs.pdf_url != '' }}
+        run: |
+          mkdir -p dados
+          curl -sSL --fail -A "Mozilla/5.0" -o dados/portaria-mec-mf-14-2026.pdf "${{ inputs.pdf_url }}"
+
+      - name: Rodar o script
+        run: python tools/atualizar_potencial_2027.py "${{ inputs.modo }}" --pdf dados/portaria-mec-mf-14-2026.pdf
+
+      - name: Publicar alteracoes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+          else
+            git commit -m "Potencial 2027: ${{ inputs.modo }}"
+            git push
+          fi

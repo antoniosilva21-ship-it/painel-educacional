@@ -332,7 +332,7 @@ function ligarEntrar(f){
 function telaCriar(){
  var uf='<option value="">UF</option>'+UFS.map(function(u){return '<option>'+u+'</option>'}).join('');
  var fu='<option value="">Selecione</option>'+FUNCOES.map(function(u){return '<option>'+esc(u)+'</option>'}).join('');
- return '<h2>Criar conta</h2><p class="ac-lead">Use o código de convite enviado pela A S Silva Consultoria.</p>'+
+ return '<h2>Criar conta</h2><p class="ac-lead">Preencha os dados para acessar o painel.</p>'+
  '<form novalidate>'+
  '<div class="ac-cp"><label class="ac-r" for="asp-cn">Nome completo</label><input id="asp-cn" type="text" autocomplete="name" required></div>'+
  '<div class="ac-cp"><label class="ac-r" for="asp-ce">E-mail</label><input id="asp-ce" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required value="'+esc(estado.email)+'"></div>'+
@@ -341,7 +341,7 @@ function telaCriar(){
  '<div class="ac-cp"><label class="ac-r" for="asp-cf">Função</label><select id="asp-cf" required>'+fu+'</select></div>'+
  '<div class="ac-lin2">'+campoSenha('asp-cs','Senha','new-password',' minlength="8" aria-describedby="asp-cs-aj"').replace('</div></div>','</div><div class="ac-med" id="asp-med" aria-hidden="true"><div class="ac-b"><i></i><i></i><i></i><i></i></div><span></span></div><span class="ac-aj" id="asp-cs-aj">Mínimo de 8 caracteres.</span></div>')+
  campoSenha('asp-cc','Confirmar senha','new-password')+'</div>'+
- '<div class="ac-cp"><label class="ac-r" for="asp-ci">Código de convite</label><input id="asp-ci" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="asp-ci-aj"><span class="ac-aj" id="asp-ci-aj">Fornecido pela A S Silva Consultoria.</span></div>'+
+ '<input id="asp-ci" type="hidden" value="educ2027">'+
  '<p class="ac-lgpd" id="asp-lgpd">Seus dados serão usados apenas para dar acesso ao Painel Educacional. Controladora: A S Silva Consultoria (A S Silva Treinamentos Ltda.), CNPJ 48.315.053/0001-28. Para consultar, corrigir ou excluir seus dados, escreva para <a href="mailto:antoniosilva21@gmail.com">antoniosilva21@gmail.com</a>.</p>'+
  '<label class="ac-ck"><input id="asp-cl" type="checkbox" required aria-describedby="asp-lgpd"> Li e concordo com o uso dos meus dados para acesso ao painel, nos termos da LGPD (Lei 13.709/2018).</label>'+
  '<div class="ac-msg ac-e" role="alert" aria-live="assertive"></div>'+botao('Criar conta e entrar')+'</form>'}
@@ -357,7 +357,6 @@ function ligarCriar(f){
   if(!fu.value)return invalido(f,fu,'Selecione a sua função.');
   if(s.value.length<8)return invalido(f,s,'A senha precisa ter pelo menos 8 caracteres.');
   if(s.value!==c.value)return invalido(f,c,'As duas senhas não são iguais.');
-  if(!ci.value.trim())return invalido(f,ci,'Informe o código de convite.');
   if(!l.checked)return invalido(f,l,'Para criar a conta, marque a concordância com o uso dos dados.');
   invalido(f,null,'');estado.email=em;ocupado(f,true,'Criando a conta…');
   api('cadastrar',{convite:ci.value.trim(),nome:nome,email:em,municipio:m.value.trim(),uf:u.value,funcao:fu.value,senha:s.value}).then(function(r){

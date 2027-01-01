@@ -485,3 +485,10 @@ d.classList.add('asp-trava');
 var st=document.createElement('style');st.id='asp-css';st.textContent=CSS;(document.head||d).appendChild(st);
 if(TRANSICAO)iniciarTransicao();else iniciarContas();
 })();
+
+/* Carrega atualização oficial de mapas 2027 sem bloquear a capa de acesso. */
+(function(){
+  var url=new URL('fundeb2027-map.js?v=20261231-2',document.currentScript.src);
+  function carregar(){if(document.getElementById('fundeb2027-map-patch'))return;var el=document.createElement('script');el.id='fundeb2027-map-patch';el.src=url.href;document.head.appendChild(el)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',carregar,{once:true});else carregar();
+})();
